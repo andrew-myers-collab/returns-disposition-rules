@@ -1,5 +1,7 @@
 # returns-disposition-rules
 
+[![ci](https://github.com/andrew-myers-collab/returns-disposition-rules/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/returns-disposition-rules/actions/workflows/ci.yml)
+
 Returned goods are often sorted by habit, so two people make different decisions on the same return and nobody can later show why an item went back to stock. This tool decides restock, rework, quarantine, or scrap for each return line from a versioned JSON rule file. It records, for each decision, the rule that fired, the facts that rule tested, and the hash of the rule file. Python 3, standard library only.
 
 ## Quick start
