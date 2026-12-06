@@ -1,0 +1,155 @@
+{
+  "rule_set": "demo-returns",
+  "version": "1.2",
+  "vocab": {
+    "reason": [
+      "DAMAGED_IN_TRANSIT",
+      "WRONG_ITEM",
+      "NOT_NEEDED",
+      "DEFECT_CLAIM",
+      "EXPIRED"
+    ],
+    "package": [
+      "sealed",
+      "opened",
+      "damaged"
+    ],
+    "lot_status": [
+      "released",
+      "on_hold",
+      "recalled"
+    ],
+    "item_class": [
+      "standard",
+      "fragile",
+      "temp_controlled"
+    ]
+  },
+  "never_restock_when": {
+    "lot_status_in": [
+      "on_hold",
+      "recalled"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-010",
+      "note": "lot recalled",
+      "when": {
+        "lot_status_in": [
+          "recalled"
+        ]
+      },
+      "then": "QUARANTINE"
+    },
+    {
+      "id": "R-020",
+      "note": "expired reason, scrap",
+      "when": {
+        "lot_status_in": [
+          "released"
+        ],
+        "reason_in": [
+          "EXPIRED"
+        ]
+      },
+      "then": "SCRAP"
+    },
+    {
+      "id": "R-030",
+      "note": "temp controlled and unsafe, scrap",
+      "when": {
+        "lot_status_in": [
+          "released"
+        ],
+        "temp_controlled": true,
+        "package_in": [
+          "opened",
+          "damaged"
+        ],
+        "reason_in": [
+          "DAMAGED_IN_TRANSIT",
+          "DEFECT_CLAIM"
+        ]
+      },
+      "then": "SCRAP"
+    },
+    {
+      "id": "R-040",
+      "note": "lot on hold",
+      "when": {
+        "lot_status_in": [
+          "on_hold"
+        ]
+      },
+      "then": "QUARANTINE"
+    },
+    {
+      "id": "R-050",
+      "note": "damaged package, scrap",
+      "when": {
+        "lot_status_in": [
+          "released"
+        ],
+        "package_in": [
+          "damaged"
+        ]
+      },
+      "then": "SCRAP"
+    },
+    {
+      "id": "R-060",
+      "note": "sealed, recent, long life, restock",
+      "when": {
+        "lot_status_in": [
+          "released"
+        ],
+        "package_in": [
+          "sealed"
+        ],
+        "age_days": {
+          "max": 30
+        },
+        "shelf_life_days": {
+          "min": 180
+        }
+      },
+      "then": "RESTOCK"
+    },
+    {
+      "id": "R-070",
+      "note": "opened wrong item, rework",
+      "when": {
+        "lot_status_in": [
+          "released"
+        ],
+        "package_in": [
+          "opened"
+        ],
+        "reason_in": [
+          "WRONG_ITEM"
+        ]
+      },
+      "then": "REWORK"
+    },
+    {
+      "id": "R-080",
+      "note": "defect claim, inspect",
+      "when": {
+        "lot_status_in": [
+          "released"
+        ],
+        "reason_in": [
+          "DEFECT_CLAIM"
+        ]
+      },
+      "then": "QUARANTINE"
+    },
+    {
+      "id": "DEFAULT",
+      "note": "hold for review",
+      "when": {},
+      "then": "QUARANTINE"
+    }
+  ]
+}

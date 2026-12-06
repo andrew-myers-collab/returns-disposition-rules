@@ -1,0 +1,55 @@
+{
+  "rule_set": "demo-returns-guard",
+  "version": "0.1",
+  "vocab": {
+    "reason": [
+      "DAMAGED_IN_TRANSIT",
+      "WRONG_ITEM",
+      "NOT_NEEDED",
+      "DEFECT_CLAIM",
+      "EXPIRED"
+    ],
+    "package": [
+      "sealed",
+      "opened",
+      "damaged"
+    ],
+    "lot_status": [
+      "released",
+      "on_hold",
+      "recalled"
+    ],
+    "item_class": [
+      "standard",
+      "fragile",
+      "temp_controlled"
+    ]
+  },
+  "never_restock_when": {
+    "lot_status_in": [
+      "on_hold",
+      "recalled"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-010",
+      "note": "restock sealed recent",
+      "when": {
+        "package_in": [
+          "sealed"
+        ],
+        "age_days": {
+          "max": 30
+        }
+      },
+      "then": "RESTOCK"
+    },
+    {
+      "id": "DEFAULT",
+      "note": "hold for review",
+      "when": {},
+      "then": "QUARANTINE"
+    }
+  ]
+}

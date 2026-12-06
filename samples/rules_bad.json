@@ -1,0 +1,96 @@
+{
+  "rule_set": "demo-returns-bad",
+  "version": "0.1",
+  "vocab": {
+    "reason": [
+      "DAMAGED_IN_TRANSIT",
+      "WRONG_ITEM",
+      "NOT_NEEDED",
+      "DEFECT_CLAIM",
+      "EXPIRED"
+    ],
+    "package": [
+      "sealed",
+      "opened",
+      "damaged"
+    ],
+    "lot_status": [
+      "released",
+      "on_hold",
+      "recalled"
+    ],
+    "item_class": [
+      "standard",
+      "fragile",
+      "temp_controlled"
+    ]
+  },
+  "never_restock_when": {
+    "lot_status_in": [
+      "on_hold",
+      "recalled"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-010",
+      "note": "restock with no lot status condition",
+      "when": {
+        "package_in": [
+          "sealed"
+        ]
+      },
+      "then": "RESTOCK"
+    },
+    {
+      "id": "R-020",
+      "note": "broad quarantine",
+      "when": {
+        "package_in": [
+          "sealed",
+          "opened"
+        ]
+      },
+      "then": "QUARANTINE"
+    },
+    {
+      "id": "R-030",
+      "note": "shadowed by R-010",
+      "when": {
+        "package_in": [
+          "sealed"
+        ],
+        "reason_in": [
+          "NOT_NEEDED"
+        ]
+      },
+      "then": "SCRAP"
+    },
+    {
+      "id": "R-040",
+      "note": "recalled",
+      "when": {
+        "lot_status_in": [
+          "recalled"
+        ]
+      },
+      "then": "QUARANTINE"
+    },
+    {
+      "id": "DEFAULT",
+      "note": "hold for review",
+      "when": {},
+      "then": "QUARANTINE"
+    },
+    {
+      "id": "R-040",
+      "note": "duplicate ID after DEFAULT",
+      "when": {
+        "lot_status_in": [
+          "on_hold"
+        ]
+      },
+      "then": "QUARANTINE"
+    }
+  ]
+}
